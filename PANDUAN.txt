@@ -1,0 +1,91 @@
+PANDUAN CATATAN KEUANGAN
+========================
+
+Web ini jalan sendiri, tidak butuh Claude, dan hanya bisa dibuka isinya
+oleh satu akun Google, yaitu milikmu.
+Alamatnya nanti: https://wisnurahmatdwiputra.github.io/Keuangan/
+(huruf K besar)
+
+Kerjakan BAGIAN A dulu sampai selesai, baru BAGIAN B.
+
+
+BAGIAN A - SIAPKAN FIREBASE (tempat menyimpan catatan)
+------------------------------------------------------
+1. Buka https://console.firebase.google.com lalu buat project baru.
+   Google Analytics boleh dimatikan.
+
+2. Di halaman depan project, klik ikon web ( </> ), beri nama bebas, lalu
+   klik Register app. Akan muncul kode "const firebaseConfig = { ... };"
+   Buka file pengaturan.js dengan Notepad, hapus bagian
+   "const firebaseConfig = { ... };" yang kosong, lalu tempel punyamu.
+   Yang disalin hanya bagian const firebaseConfig, dari kata const sampai };
+   Simpan (Ctrl + S).
+
+3. Buka menu Authentication, klik Get started, lalu tab Sign-in method.
+   Pilih Google, nyalakan, pilih email dukungan, lalu simpan.
+
+4. Buka menu Firestore, klik Create database. Pilih lokasi Jakarta
+   (asia-southeast2) dan mode PRODUCTION, bukan test mode.
+   Setelah jadi, buka tab Rules, hapus semua isinya, lalu tempel ini.
+   Ganti EMAILKAMU@gmail.com dengan alamat Google-mu (huruf kecil semua),
+   lalu klik Publish:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /pengguna/{uid}/{dok=**} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'EMAILKAMU@gmail.com';
+    }
+  }
+}
+
+   JANGAN DILEWATI. Aturan inilah yang mengunci catatanmu.
+
+5. Buka Authentication > Settings > Authorized domains, klik Add domain,
+   isi: wisnurahmatdwiputra.github.io
+
+
+BAGIAN B - PASANG DI GITHUB
+---------------------------
+1. Buka https://github.com/wisnurahmatdwiputra/Keuangan
+2. Klik "uploading an existing file". Buka folder ini di laptop, tekan
+   Ctrl + A, lalu seret semua file ke halaman GitHub.
+   Pastikan pengaturan.js sudah diisi (langkah A2).
+   Klik Commit changes.
+3. Settings > General > gulir ke paling bawah (Danger Zone) >
+   Change visibility > Change to public.
+4. Settings > Pages > Branch: ganti None menjadi main > Save.
+5. Tunggu beberapa menit, buka alamat web di atas, lalu masuk dengan
+   akun Google yang emailnya kamu tulis di langkah A4.
+
+
+CEK KEAMANAN (sebelum mengisi banyak catatan)
+---------------------------------------------
+Buka webnya di jendela penyamaran, lalu masuk dengan akun Google LAIN.
+Harus muncul "Akun ini tidak diizinkan".
+Kalau akun lain bisa masuk dan mencatat, ulangi langkah A4.
+
+
+SOAL KEAMANAN
+-------------
+- Isi pengaturan.js memang boleh terlihat orang. Itu hanya alamat
+  project-mu, bukan kata sandi.
+- Jangan upload file cadangan (cadangan-keuangan-...json) ke GitHub,
+  karena isinya catatan uangmu.
+- Nyalakan verifikasi 2 langkah di akun Google-mu.
+- Jangan menulis nomor rekening, PIN, atau kata sandi di dalam catatan.
+
+
+MEMINDAHKAN CATATAN DARI VERSI CLAUDE
+-------------------------------------
+1. Di versi lama: Lainnya > Dompet dan data > Unduh cadangan.
+2. Di versi ini: Lainnya > Dompet dan data > Pulihkan dari cadangan.
+
+
+MEMASANG DI HP SEPERTI APLIKASI
+-------------------------------
+Android (Chrome): buka webnya, tekan titik tiga > Tambahkan ke layar utama.
+iPhone (Safari): buka webnya, tekan tombol Bagikan > Tambah ke Layar Utama.
