@@ -4,10 +4,10 @@
 // firebaseConfig milikmu dari Firebase. Caranya ada di PANDUAN.txt.
 
 const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyAFLdgbkVYwOyQjbG_CHfhkZzWmkFyphzo",
+  authDomain: "keuangan-60a52.firebaseapp.com",
+  projectId: "keuangan-60a52",
+  storageBucket: "keuangan-60a52.firebasestorage.app",
+  messagingSenderId: "977241700644",
+  appId: "1:977241700644:web:c5c3e957d3bd8504001bb1"
 };
